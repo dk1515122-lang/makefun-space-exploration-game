@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Survey — a space exploration game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="frame">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <div id="hud">
+      <span class="brand">STARLIGHT SURVEY</span>
+      <div id="fuel-gauge">
+        <div id="fuel-track"><div id="fuel-fill"></div></div>
+        <span id="fuel-text">FUEL 100%</span>
+      </div>
+      <span class="hud-stat" id="minerals-text">◆ MINERALS 0</span>
+      <span class="hud-stat" id="credits-text">◈ CREDITS 20</span>
+      <span class="hud-stat" id="survey-text">SURVEY 0/8</span>
+      <span class="hud-stat" id="sol-text">SOL 0.0</span>
+    </div>
+
+    <div id="log-panel">
+      <h2>SURVEY LOG</h2>
+      <ul id="log-list"></ul>
+    </div>
+
+    <div id="banner">
+      <h2 id="banner-title"></h2>
+      <p id="banner-text"></p>
+    </div>
+
+    <div id="actions">
+      <button id="scan-button" type="button">SCAN (SPACE)</button>
+      <button id="dock-button" type="button" class="secondary">DOCK (E)</button>
+    </div>
+
+    <div id="hint-bar">WASD / arrows: thrust · Click: autopilot · SPACE: scan · E: dock at Harborlight · P: pause · M: mute</div>
+
+    <div id="title-screen" class="overlay">
+      <div class="panel">
+        <h1>STARLIGHT SURVEY</h1>
+        <p class="tagline">Chart the unknown. Mind your fuel.</p>
+        <p>You are the survey pilot of the <b>SS Wayfinder</b>, alone in a star system nobody has charted.
+        Fly to each world, scan what you find, and bring the survey home. Fuel is the question every
+        route has to answer — thrust burns it, and only Harborlight Station and a few lucky finds put it back.</p>
+        <p class="keys">
+          <b>WASD / arrows</b> — thrust &nbsp;·&nbsp; <b>Click</b> — autopilot to a world<br>
+          <b>SPACE</b> — scan a nearby world &nbsp;·&nbsp; <b>E</b> — dock at Harborlight to refuel &amp; sell<br>
+          <b>P</b> — pause &nbsp;·&nbsp; <b>M</b> — mute &nbsp;·&nbsp; <b>R</b> — restart after the end
+        </p>
+        <button id="start-button" type="button">BEGIN SURVEY</button>
+      </div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+      <div class="panel">
+        <h1 id="end-title" class="small">SURVEY COMPLETE</h1>
+        <p id="end-text"></p>
+        <p id="end-stats"></p>
+        <button id="restart-button" type="button">FLY AGAIN (R)</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./js/main.mjs"></script>
+</body>
+</html>
